@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiGoalAlert – Football intelligence, delivered to Telegram</title>
+<meta name="description" content="AiGoalAlert analyses live football statistics and betting odds and sends analytical alerts to a private Telegram channel. One-time access from €30. No guarantees of outcomes.">
+<meta property="og:title" content="AiGoalAlert – Read the Game. Spot the Opportunity.">
+<meta property="og:description" content="Real-time football analysis, next-goal alerts, and data-driven betting insights delivered to Telegram.">
+<meta property="og:type" content="website">
+<!-- OWNER: add canonical + og:url once the domain is known. -->
+<link rel="icon" type="image/png" href="logo-64.png">
+<meta property="og:image" content="logo-512.png"><!-- OWNER: change to the full https://YOUR-DOMAIN/logo-512.png once the domain is known; share previews need an absolute URL. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0b;--s1:#0f1112;--s2:#151719;--line:#25292c;--text:#f4f5f4;--mute:#8a938f;--lime:#c6ff2e;--warn:#e8c25a;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.lab{font:500 .72rem var(--mono);color:var(--mute);letter-spacing:.04em}
+.num{font-variant-numeric:tabular-nums;font-family:Archivo,sans-serif;font-weight:700}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem Archivo,sans-serif;padding:14px 22px;border-radius:2px;border:1px solid var(--line);background:none;color:var(--text);text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:var(--mute)}.btn.pri{background:var(--lime);border-color:var(--lime);color:#0b1200}.btn.pri:hover{background:#d8ff6a;transform:translateY(-1px)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(198,255,46,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(198,255,46,0)}100%{box-shadow:0 0 0 0 rgba(198,255,46,0)}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.rv.in{opacity:1;transform:none}
+section{padding:112px 0;position:relative}
+h2{font-size:clamp(2.2rem,4.6vw,3.8rem);max-width:15ch}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:30;background:linear-gradient(#090a0bf2,#090a0bcc);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;height:60px;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.15rem Archivo;font-stretch:112%;letter-spacing:-.03em}
+.brand img{width:30px;height:30px;border-radius:50%;display:block}.brand i{font-style:normal;color:var(--lime)}
+.links{display:flex;gap:28px;margin-left:auto;font-size:.9rem;color:var(--mute)}.links a{text-decoration:none;transition:color .2s}.links a:hover{color:var(--text)}
+nav .btn{padding:9px 16px;font-size:.85rem}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);width:40px;height:40px;margin-left:auto;cursor:pointer;border-radius:2px}
+@media(max-width:820px){.links{position:fixed;inset:60px 0 auto;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 28px 20px;transform:translateY(-130%);transition:transform .35s;margin:0}.links.open{transform:none}.links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}.burger{display:block}nav .btn{display:none}}
+/* ticker */
+.ticker{margin-top:60px;border-bottom:1px solid var(--line);background:var(--s1);overflow:hidden;white-space:nowrap;font:500 .78rem var(--mono);color:var(--mute)}
+.ticker .tag{position:absolute;z-index:2;background:var(--s1);padding:10px 16px;color:var(--warn);border-right:1px solid var(--line)}
+.track{display:inline-flex;gap:0;padding:10px 0 10px 120px;animation:tick 48s linear infinite}.ticker:hover .track{animation-play-state:paused}
+.track span{padding:0 28px;border-right:1px solid var(--line)}.track b{color:var(--text);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* hero */
+.hero{padding:72px 0 96px;min-height:calc(100vh - 100px);display:flex;align-items:center;overflow:hidden}
+.pitchbg{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 60% at 85% 20%,#c6ff2e14,transparent 60%),radial-gradient(50% 40% at 10% 100%,#ffffff08,transparent 70%)}
+.pitchbg svg{position:absolute;right:-10%;top:5%;width:90%;opacity:.5;transform:perspective(900px) rotateX(58deg) rotateZ(-12deg)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+h1{font-size:clamp(3rem,6.4vw,6rem);font-stretch:110%;margin:18px 0 26px}
+.hero p.sub{color:var(--mute);font-size:1.15rem;max-width:40ch;margin-bottom:34px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}.hero .fine{margin-top:28px;max-width:44ch}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:0}}
+/* terminal */
+.term{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:4px;box-shadow:0 40px 80px -30px #000,0 0 0 1px #ffffff05 inset}
+.th{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.th .m{font:700 .95rem Archivo;font-stretch:110%}.th .clock{margin-left:auto;font:500 1.1rem var(--mono);color:var(--lime)}
+.demo{font:500 .68rem var(--mono);color:var(--warn);border:1px solid #4d4222;padding:2px 7px;border-radius:2px}
+.tb{padding:16px}.pitch{width:100%;display:block;border:1px solid var(--line);background:#0a0d0b}
+.pr{display:grid;grid-template-columns:110px 1fr 44px;gap:12px;align-items:center;margin-top:12px;font-size:.85rem}
+.pr .bar{height:6px;background:var(--line);position:relative}.pr .bar i{position:absolute;inset:0 auto 0 0;background:var(--lime);transition:width .6s cubic-bezier(.2,.7,.2,1)}.pr .bar.b i{background:#5d6762}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid var(--line)}
+.stats div{padding:12px 0 0}.stats .v{font-size:1.4rem;display:block}.stats .v em{color:var(--mute);font-style:normal;font-weight:400;margin:0 4px}
+.tl{position:relative;height:46px;margin-top:16px;border-top:1px solid var(--line)}
+.tl svg{width:100%;height:100%;display:block;overflow:visible}
+.al{margin:16px;border:1px solid #2b3a12;border-left:2px solid var(--lime);background:#0e1408;padding:12px 14px;font:400 .8rem/1.6 var(--mono);opacity:.25;transition:opacity .5s}
+.al.on{opacity:1}.al b{color:var(--lime);font-weight:500}
+/* showcase */
+.show{background:var(--s1);border-block:1px solid var(--line)}
+.sh-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.sh-head p{color:var(--mute);max-width:44ch}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;color:var(--mute);font:600 .9rem Archivo;padding:14px 20px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--text);border-color:var(--lime)}
+.pane{display:none;padding:20px;animation:fade .45s}.pane.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.scrub{display:flex;align-items:center;gap:16px;padding:16px;border-top:1px solid var(--line)}
+.scrub input{flex:1;accent-color:var(--lime);height:28px}
+.evlist{list-style:none;padding:0;font:400 .82rem var(--mono)}.evlist li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute)}.evlist li b{color:var(--text);font-weight:500}.evlist li.al2{color:var(--lime)}
+/* how */
+.how .line{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px;padding-top:36px}
+.how .line::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1)}.how .line.in::before{transform:none}
+.how h3{font-size:1.8rem;margin:10px 0 12px}.how p{color:var(--mute);font-size:.98rem;max-width:34ch}
+.how .step::before{content:"";display:block;width:9px;height:9px;background:var(--lime);margin-top:-41px;margin-bottom:32px}
+@media(max-width:820px){.how .line{grid-template-columns:1fr}}
+/* telegram */
+.tgs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.phone{max-width:380px;margin:0 auto;background:#0d1117;border:1px solid var(--line);border-radius:22px;padding:18px 14px 22px}
+.phone .hd{display:flex;gap:10px;align-items:center;padding:0 6px 14px;border-bottom:1px solid var(--line);font:600 .9rem Archivo}.phone .av img{width:100%;height:100%;display:block}.phone .av{overflow:hidden;width:32px;height:32px;border-radius:50%;background:var(--s2);display:grid;place-items:center}
+.bub{margin:16px 4px 0;background:#182029;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:.88rem;line-height:1.55}
+.bub div{opacity:0;transform:translateX(-6px);transition:.5s var(--d)}.phone.in .bub div{opacity:1;transform:none}.bub b{font-family:Archivo;letter-spacing:.02em}.bub .t{display:block;text-align:right;font:400 .7rem var(--mono);color:var(--mute);margin-top:6px}
+@media(max-width:820px){.tgs .wrap{grid-template-columns:1fr;gap:40px}}
+/* workflow */
+.wf .wrap{display:grid;grid-template-columns:4fr 7fr;gap:72px}.wf h2{position:sticky;top:100px;align-self:start}
+.wf li{list-style:none;display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}.wf li:last-child{border-bottom:1px solid var(--line)}
+.wf li h3{font-size:1.15rem;font-stretch:105%}.wf li p{color:var(--mute);font-size:.95rem}
+@media(max-width:820px){.wf .wrap{grid-template-columns:1fr;gap:32px}.wf h2{position:static}.wf li{grid-template-columns:1fr;gap:6px}}
+/* pricing */
+.price-h{margin-bottom:56px}.price-h p{color:var(--mute);max-width:50ch;margin-top:16px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.plan{padding:36px 32px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;position:relative}.plan:last-child{border:0}
+.plan.rec{background:linear-gradient(180deg,#c6ff2e0d,transparent 60%)}.plan.rec::before{content:"";position:absolute;inset:-1px -1px auto;height:2px;background:var(--lime)}
+.plan .lab{display:flex;justify-content:space-between;height:20px}.plan .lab em{font-style:normal;color:var(--lime)}
+.plan h3{font-size:1.2rem;margin:20px 0 20px;font-stretch:105%}
+.amt{font:800 4.6rem Archivo;font-stretch:112%;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}.amt small{font-size:1.6rem;vertical-align:top;margin-right:4px;letter-spacing:0}
+.plan dl{margin:28px 0;font-size:.9rem;color:var(--mute);display:grid;gap:8px}.plan dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}.plan dd{color:var(--text);font-variant-numeric:tabular-nums}
+.plan .btn{justify-content:center;margin-top:auto}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.plan{border-right:0;border-bottom:1px solid var(--line)}}
+#err{color:#ff8a7a;margin-top:16px;min-height:1.5em;font-size:.92rem}.pn{color:var(--mute);font-size:.9rem;max-width:72ch;margin-top:18px}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:4fr 7fr;gap:72px}
+details{border-top:1px solid var(--line);padding:20px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 1.05rem Archivo;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::after{content:"+";color:var(--lime);font-family:var(--mono)}details[open] summary::after{content:"–"}
+details p,details li{color:var(--mute);margin-top:10px;font-size:.95rem;max-width:62ch}details ul{padding-left:18px}
+.draft{border:1px dashed #4d4222;color:var(--warn);padding:10px 12px;font-size:.85rem;margin:12px 0}
+@media(max-width:820px){.faq .wrap{grid-template-columns:1fr;gap:32px}}
+.resp{border:1px solid var(--line);border-left:2px solid var(--warn);padding:28px 32px;max-width:900px}.resp p{color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--mute);font-size:.85rem}
+.fg{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:32px}.fg nav{height:auto;gap:24px;flex-wrap:wrap}footer p{max-width:84ch;margin-bottom:10px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--lime);color:#000;padding:8px 12px;z-index:99}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.how .line::before{transform:none}.bub div{opacity:1;transform:none}}
+.lang{font:500 .78rem var(--mono);color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:7px 9px;border-radius:2px}.lang:hover{color:var(--text);border-color:var(--mute)}
+@media(max-width:820px){.lang{margin-left:auto}.burger{margin-left:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main">
+ <a class="brand" href="#top" aria-label="AiGoalAlert home"><img src="logo-128.png" alt="" width="30" height="30">AiGoal<i>Alert</i></a>
+ <div class="links" id="menu"><a href="#analysis">Analysis</a><a href="#how">How it works</a><a href="#alerts">Alerts</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <a class="lang" href="index-el.html" hreflang="el" lang="el">EL</a>
+ <a class="btn pri" href="#pricing">Get Access</a>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</nav></div></header>
+
+<div class="ticker" aria-label="Illustrative sample ticker, not live data"><span class="tag">DEMO DATA</span><div class="track" id="track"></div></div>
+
+<main id="main">
+<section class="hero" id="top">
+ <div class="pitchbg" aria-hidden="true"><svg viewBox="0 0 800 520"><g fill="none" stroke="#c6ff2e" stroke-width="1.5" opacity=".5"><rect x="10" y="10" width="780" height="500"/><line x1="400" y1="10" x2="400" y2="510"/><circle cx="400" cy="260" r="70"/><rect x="10" y="140" width="130" height="240"/><rect x="660" y="140" width="130" height="240"/><rect x="10" y="205" width="45" height="110"/><rect x="745" y="205" width="45" height="110"/></g></svg></div>
+ <div class="wrap">
+  <div>
+   <p class="lab" style="display:flex;gap:10px;align-items:center"><span class="dot"></span>AI-POWERED FOOTBALL INTELLIGENCE</p>
+   <h1>Read the Game. Spot the Opportunity.</h1>
+   <p class="sub">Real-time football analysis, next-goal alerts, and data-driven betting insights — delivered directly to your Telegram.</p>
+   <div class="cta"><a class="btn pri" href="#pricing">Explore Memberships</a><a class="btn" href="#how">Discover How It Works</a></div>
+   <p class="lab fine">The panel on this page runs on sample data to show the interface. It is not a live match or a prediction.</p>
+  </div>
+  <div class="term rv" id="heroTerm" role="group" aria-label="Illustrative analysis panel, sample data"></div>
+ </div>
+</section>
+
+<section class="show" id="analysis"><div class="wrap">
+ <div class="sh-head"><h2 class="rv">Analysis you can inspect</h2><p class="rv" style="--d:.1s">Drag through a sample match. Pressure, shots and dangerous attacks update together, and the alert appears when the sample criteria are met.</p></div>
+ <div class="term rv" id="showTerm"></div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+ <h2 class="rv">From raw match data to a message</h2>
+ <div class="line rv" id="howLine">
+  <div class="step"><p class="lab">STAGE 1</p><h3>Analyse</h3><p>The bot processes available live-match statistics and relevant information to identify patterns that may indicate increased attacking pressure.</p></div>
+  <div class="step"><p class="lab">STAGE 2</p><h3>Identify</h3><p>The bot selects one Bet of the Day. Separately, it tracks live matches and confirms possible live bets against thousands of data points.</p></div>
+  <div class="step"><p class="lab">STAGE 3</p><h3>Alert</h3><p>When configured criteria are met, the bot sends a notification to the Telegram channel for subscribers to review.</p></div>
+ </div>
+ <p class="lab rv" style="margin-top:36px">These are analytical signals, not guarantees of future results.</p>
+</div></section>
+
+<section class="tgs" id="alerts" style="background:var(--s1);border-block:1px solid var(--line)"><div class="wrap">
+ <div><h2 class="rv">Delivered where you already look</h2><p class="rv" style="color:var(--mute);margin-top:20px;max-width:42ch;--d:.1s">In the private Telegram channel you receive one Bet of the Day and, as the analysis confirms them, bets on live matches. Each message shows the match, the minute, the team under analysis and what the analysis detected.</p></div>
+ <div class="phone" id="phone"><div class="hd"><span class="av"><img src="logo-128.png" alt="" width="32" height="32"></span>AiGoalAlert<span class="demo" style="margin-left:auto">DEMO</span></div>
+  <div class="bub"><div style="--d:.2s"><b>AIGOALALERT — DEMO ALERT</b></div><div style="--d:.7s">Match: Example FC vs Sample United</div><div style="--d:1.1s">Minute: 68'</div><div style="--d:1.5s">Signal: Potential next-goal opportunity</div><div style="--d:1.9s">Team under analysis: Example FC</div><div style="--d:2.3s">Analysis: Elevated attacking pressure detected</div><div style="--d:2.7s"><span class="t">Illustrative example — not a real match or live prediction</span></div></div></div>
+</div></section>
+
+<section class="wf"><div class="wrap">
+ <h2 class="rv">What the service includes</h2>
+ <ul>
+  <li class="rv"><h3>Live Match Bets</h3><p>Bets on live matches, based on live analytics that the AI bot confirms and tracks using thousands of data points.</p></li>
+  <li class="rv"><h3>Attacking Pressure Analysis</h3><p>Analysis of available in-game indicators that may suggest increased scoring potential.</p></li>
+  <li class="rv"><h3>AI-Assisted Analytics</h3><p>Analytical models and available match data used to evaluate relevant in-game patterns.</p></li>
+  <li class="rv"><h3>Bet of the Day</h3><p>One selected bet per day, chosen from the bot's statistical analysis of available football data and odds.</p></li>
+  <li class="rv"><h3>Telegram Delivery</h3><p>Access alerts directly through Telegram.</p></li>
+  <li class="rv"><h3>Continuous Development</h3><p>The bot is regularly improved as its analytical methods and features evolve.</p></li>
+ </ul>
+ <!-- OWNER: confirm each item matches what the bot actually does. -->
+</div></section>
+
+<section id="pricing" style="background:var(--s1);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="price-h rv"><h2>Choose Your Access</h2><p>Get access to AiGoalAlert football analytics and Telegram alerts with a membership that suits you.</p></div>
+ <div class="plans rv">
+  <div class="plan"><p class="lab"><span>15 DAYS</span></p><h3>15-Day Access</h3><div class="amt"><small>€</small>30</div><dl><div><dt>Duration</dt><dd>15 days</dd></div><div><dt>Access period</dt><dd>15 × 24 hours</dd></div><div><dt>Per day</dt><dd>≈ €2.00</dd></div></dl><button class="btn" data-plan="access_15_days">Get 15-Day Access</button></div>
+  <div class="plan rec"><p class="lab"><span>30 DAYS</span><em>Recommended</em></p><h3>Monthly Access</h3><div class="amt"><small>€</small>50</div><dl><div><dt>Duration</dt><dd>30 days</dd></div><div><dt>Access period</dt><dd>30 × 24 hours</dd></div><div><dt>Per day</dt><dd>≈ €1.67</dd></div></dl><button class="btn pri" data-plan="access_30_days">Get Monthly Access</button></div>
+  <div class="plan"><p class="lab"><span>90 DAYS</span></p><h3>3-Month Access</h3><div class="amt"><small>€</small>120</div><dl><div><dt>Duration</dt><dd>3 months (90 days)</dd></div><div><dt>Access period</dt><dd>90 × 24 hours</dd></div><div><dt>Per day</dt><dd>≈ €1.33</dd></div></dl><button class="btn" data-plan="access_90_days">Get 3-Month Access</button></div>
+ </div>
+ <p id="err" role="alert"></p>
+ <p class="pn">Every plan is a single one-time payment. It does not renew automatically and you will not be charged again. Per-day figures are comparisons, not extra charges. Payment is handled on Stripe's secure checkout. After paying you are sent to a page with the link to the private Telegram channel. <strong style="color:var(--text)">All payments are final and non-refundable.</strong> No bet is guaranteed to win.</p>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+ <h2 class="rv">Questions</h2>
+ <div>
+  <details><summary>What is AiGoalAlert?</summary><p>An AI-assisted football analytics service that sends live next-goal alerts and statistical betting insights to a private Telegram channel.</p></details>
+  <details><summary>How do next-goal alerts work?</summary><p>The bot analyses available live-match statistics. When its configured criteria suggest a team may have an increased chance of scoring next, it posts an alert. It is an analytical estimate, not a certain outcome.</p></details>
+  <details><summary>What do I get each day?</summary><p>One Bet of the Day, plus bets on live matches. The live bets are based on live analytics that the AI bot confirms and tracks using thousands of data points. How many live bets you receive depends on the matches played and on whether the bot's criteria are met.</p></details>
+  <details><summary>How are bets selected?</summary><p>The Bet of the Day is one selected bet per day. Live bets come from live analytics: the bot confirms and tracks each situation before it is sent. These are analytical estimates, not certain outcomes.</p></details>
+  <details><summary>How do I buy access and join the channel?</summary><p>Choose a plan and pay on Stripe's hosted checkout. You are then taken to a page with a button that opens the private channel in Telegram. Please keep the link private.</p></details>
+  <details><summary>How long does each membership last?</summary><p>15 days, 30 days, or 90 days (3 months), counted from activation.</p></details>
+  <details><summary>Does the membership automatically renew?</summary><p>No. Every plan is a one-time payment.</p></details>
+  <details><summary>What happens when my membership expires?</summary><p>Your access ends and you are removed from the private channel. Removal is done by the owner and may not be instant. You can buy access again at any time.</p></details>
+  <details><summary>Do you guarantee winning bets?</summary><p>No. We do not guarantee wins. Neither the Bet of the Day nor any live bet is guaranteed to win. Football outcomes are uncertain and you may lose money when betting.</p></details>
+  <details><summary>Do you offer refunds?</summary><p>No. All payments are final and non-refundable, so please check the plan carefully before you buy.</p></details>
+  <details><summary>I paid but cannot access the channel.</summary><p>Contact support with your Stripe receipt. <strong>[Support contact to be added by the owner]</strong></p></details>
+  <details id="terms"><summary>Terms and Conditions (draft)</summary><div class="draft">DRAFT — the owner must review, complete and have this checked by a qualified professional before launch, including the legal requirements for a paid betting-related service in each target country. Consumer-protection rules (for example EU withdrawal rights for online purchases) may limit a no-refund policy, so get legal advice on this wording.</div><p>One-time memberships give access to a private Telegram channel for the purchased period. No automatic renewal. All payments are final and non-refundable. No bet is guaranteed to win. Content is informational and no outcome or profit is guaranteed. Users must be adults legally permitted to bet in their jurisdiction.</p><ul><li>[Business name, registration number, address]</li><li>No refunds: all payments are final and non-refundable. [Owner: confirm this is valid for consumers in your target countries]</li><li>[Licensing or regulatory statements, if any]</li><li>[Governing law and support contact]</li></ul></details>
+  <details id="privacy"><summary>Privacy Policy (draft)</summary><div class="draft">DRAFT — the owner must review and complete this before launch.</div><p>Payment is processed by Stripe; card details are handled by Stripe and not stored by us. We aim to collect only what is needed to process payment and administer membership.</p><ul><li>[Data controller and privacy contact]</li><li>[Retention periods]</li><li>[Processors used]</li><li>[User rights and how to exercise them]</li></ul></details>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="resp"><h3 style="font-size:1.3rem">Responsible betting</h3><p>AiGoalAlert provides football analytics and statistical betting insights for informational purposes only. Alerts and predictions are not guarantees of future outcomes or profits. Sports betting involves financial risk, and losses are possible. Only adults legally permitted to bet in their jurisdiction should use betting services. Please gamble responsibly.</p></div></div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg"><a class="brand" href="#top"><img src="logo-128.png" alt="" width="30" height="30">AiGoal<i>Alert</i></a>
+ <nav aria-label="Footer"><a href="#analysis">Analysis</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#terms" data-open>Terms</a><a href="#privacy" data-open>Privacy</a></nav></div>
+ <p>AiGoalAlert provides football analytics and statistical betting insights for informational purposes only. Alerts and predictions are not guarantees of future outcomes or profits. Sports betting involves financial risk, and losses are possible. Only adults legally permitted to bet in their jurisdiction should use betting services. Please gamble responsibly.</p>
+ <p>© AiGoalAlert</p>
+</div></footer>
+
+<script>
+// OWNER: paste your three Stripe Payment Link URLs (Stripe Dashboard > Payment Links). Test mode first.
+const LINKS={access_15_days:'PASTE_STRIPE_LINK_15_DAYS',access_30_days:'PASTE_STRIPE_LINK_30_DAYS',access_90_days:'PASTE_STRIPE_LINK_90_DAYS'};
+const err=document.getElementById('err');
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{const u=LINKS[b.dataset.plan];if(/^https:\/\/buy\.stripe\.com\//.test(u))location.href=u;else err.textContent='Checkout is not available yet. The Stripe payment links have not been added.';}));
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// mobile menu
+const burger=$('#burger'),menu=$('#menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+$$('#menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+$$('[data-open]').forEach(a=>a.addEventListener('click',()=>{const d=$(a.getAttribute('href'));if(d)d.open=true}));
+
+// ticker (sample items only)
+const T=['Example FC <b>1–0</b> Sample United 68\'','Demo Town <b>0–0</b> Test Rovers 34\'','Placeholder City <b>2–1</b> Mock Athletic 81\'','Sample Wanderers <b>1–1</b> Example Albion 12\'','Test Rangers <b>0–2</b> Demo Park 55\''];
+$('#track').innerHTML=[...T,...T,...T,...T].map(t=>`<span>${t}</span>`).join('');
+
+// sample match model (deterministic, illustrative)
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const H=[],A=[];for(let m=0;m<=90;m++){const bump=18*Math.exp(-(((m-68)/4)**2));H[m]=Math.round(clamp(36+14*Math.sin(m/7)+9*Math.sin(m/2.3+1)+(m>55?(m-55)*.5:0)+bump,8,96));A[m]=Math.round(clamp(40+14*Math.sin(m/9+2)+8*Math.sin(m/3)-(m>55?(m-55)*.35:0),8,96));}
+const EV=[[8,'H','shot'],[14,'A','danger'],[19,'H','danger'],[23,'H','ontarget'],[31,'A','shot'],[38,'H','danger'],[44,'A','ontarget'],[52,'H','shot'],[57,'H','danger'],[61,'H','ontarget'],[64,'H','danger'],[66,'H','shot'],[69,'H','ontarget'],[72,'A','danger'],[77,'H','shot'],[84,'A','shot']];
+const LABEL={shot:'Shot',ontarget:'Shot on target',danger:'Dangerous attack'};
+let AM=0;for(let m=0;m<=90;m++)if(H[m]>H[AM])AM=m; // alert at the sample's peak-pressure minute
+const cnt=(m,t,ty)=>EV.filter(e=>e[0]<=m&&e[1]===t&&(ty==='shot'?['shot','ontarget'].includes(e[2]):e[2]===ty)).length;
+
+const spark=(arr,color,w=600,h=44)=>arr.map((v,i)=>`${(i/90*w).toFixed(1)},${(h-v/100*h).toFixed(1)}`).join(' ');
+function build(root,{slider}){
+ root.innerHTML=`<div class="th"><span class="dot"></span><span class="m">Example FC v Sample United</span><span class="demo">SAMPLE DATA</span><span class="clock num" data-k="clock">00:00</span></div>
+ ${slider?`<div class="tabs" role="tablist">${['Pressure map','Match timeline','Alert log'].map((t,i)=>`<button role="tab" aria-selected="${i==0}" data-t="${i}">${t}</button>`).join('')}</div>`:''}
+ <div class="pane on" data-p="0"><div class="tb">
+  <svg class="pitch" viewBox="0 0 520 300" role="img" aria-label="Sample pitch graphic showing attacking pressure">
+   <defs><radialGradient id="g${slider?1:0}"><stop offset="0" stop-color="#c6ff2e" stop-opacity=".85"/><stop offset="1" stop-color="#c6ff2e" stop-opacity="0"/></radialGradient></defs>
+   <g fill="none" stroke="#2a3430" stroke-width="1.2"><rect x="6" y="6" width="508" height="288"/><line x1="260" y1="6" x2="260" y2="294"/><circle cx="260" cy="150" r="38"/><rect x="6" y="75" width="78" height="150"/><rect x="436" y="75" width="78" height="150"/></g>
+   <ellipse data-k="heat" cx="410" cy="150" rx="150" ry="110" fill="url(#g${slider?1:0})" style="transition:opacity .6s" opacity=".4"/>
+   <g data-k="dots" fill="#c6ff2e"></g></svg>
+  <div class="pr"><span>Example FC</span><div class="bar"><i data-k="hb" style="width:0"></i></div><span class="num" data-k="hv">0</span></div>
+  <div class="pr"><span>Sample United</span><div class="bar b"><i data-k="ab" style="width:0"></i></div><span class="num" data-k="av">0</span></div>
+  <div class="stats"><div><span class="lab">Shots</span><span class="v num" data-k="s"></span></div><div><span class="lab">On target</span><span class="v num" data-k="o"></span></div><div><span class="lab">Dangerous attacks</span><span class="v num" data-k="d"></span></div></div>
+ </div></div>
+ <div class="pane" data-p="1"><div class="tb"><p class="lab">Pressure over time, Example FC (sample)</p><svg viewBox="0 0 600 120" style="width:100%;margin:12px 0" aria-hidden="true"><polyline points="${spark(H,0,600,100)}" fill="none" stroke="#c6ff2e" stroke-width="1.6"/><polyline points="${spark(A,0,600,100)}" fill="none" stroke="#5d6762" stroke-width="1.2"/><line data-k="ph" x1="0" x2="0" y1="0" y2="100" stroke="#fff" stroke-width="1"/><circle cx="${AM/90*600}" cy="${100-H[AM]}" r="4" fill="#c6ff2e"/></svg><ul class="evlist" data-k="evs"></ul></div></div>
+ <div class="pane" data-p="2"><div class="tb"><p class="lab">Sample alert log</p><div class="al" data-k="al" style="margin:14px 0 0"><b>AIGOALALERT — DEMO ALERT</b><br>Match: Example FC vs Sample United<br>Minute: ${AM}'<br>Signal: Potential next-goal opportunity<br>Team under analysis: Example FC<br>Analysis: Elevated attacking pressure detected<br><span class="lab">Timestamp: ${AM}:00 match clock · illustrative, not a live prediction</span></div><p class="lab" data-k="alnote" style="margin-top:12px"></p></div></div>
+ ${slider?`<div class="scrub"><span class="lab">0'</span><input type="range" min="0" max="90" value="60" aria-label="Match minute (sample)"><span class="lab">90'</span></div>`:'<div class="al" data-k="halert"></div>'}`;
+ const q=k=>$(`[data-k=${k}]`,root);
+ const tw=(el,to)=>{const from=+el.dataset.v||0;el.dataset.v=to;if(RM){el.textContent=to;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/450);el.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)})(t0)};
+ const api={set(m,sec=0){
+  q('clock').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+  tw(q('hv'),H[m]);tw(q('av'),A[m]);q('hb').style.width=H[m]+'%';q('ab').style.width=A[m]+'%';q('heat').setAttribute('opacity',(H[m]/100*.9).toFixed(2));
+  q('s').innerHTML=`${cnt(m,'H','shot')}<em>–</em>${cnt(m,'A','shot')}`;q('o').innerHTML=`${cnt(m,'H','ontarget')}<em>–</em>${cnt(m,'A','ontarget')}`;q('d').innerHTML=`${cnt(m,'H','danger')}<em>–</em>${cnt(m,'A','danger')}`;
+  q('dots').innerHTML=EV.filter(e=>e[0]<=m&&e[1]==='H').slice(-6).map((e,i)=>`<circle cx="${300+((e[0]*37)%170)}" cy="${60+((e[0]*53)%180)}" r="3.5" opacity="${.35+i*.12}"/>`).join('');
+  const ph=q('ph');if(ph){ph.setAttribute('x1',m/90*600);ph.setAttribute('x2',m/90*600);
+   const rows=EV.filter(e=>e[0]<=m).slice(-5).reverse().map(e=>`<li><span>${e[0]}'</span><b>${LABEL[e[2]]}</b><span>${e[1]==='H'?'Example FC':'Sample United'}</span></li>`);
+   if(m>=AM)rows.unshift(`<li class="al2"><span>${AM}'</span><b>Demo alert</b><span>Example FC</span></li>`);q('evs').innerHTML=rows.join('')||'<li><span>–</span><b>No events yet</b><span></span></li>';}
+  const on=m>=AM;const al=q('al')||q('halert');if(q('al'))q('al').classList.toggle('on',on);if(q('alnote'))q('alnote').textContent=on?'':'No alert yet at this minute in the sample.';
+  const h=q('halert');if(h){h.classList.toggle('on',on);h.innerHTML=on?`<b>DEMO ALERT ${AM}'</b> Example FC · elevated attacking pressure detected<br><span class="lab">Sample data, not a live prediction</span>`:'<span class="lab">Monitoring sample match… no alert yet</span>'}
+ }};
+ if(slider){const r=$('input',root);r.oninput=()=>api.set(+r.value);$$('[role=tab]',root).forEach(b=>b.onclick=()=>{$$('[role=tab]',root).forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pane',root).forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t))});api.set(+r.value)}
+ return api;
+}
+const hero=build($('#heroTerm'),{slider:false});build($('#showTerm'),{slider:true});
+// hero: sample clock runs 60'→75' on a loop, only while visible
+let hm=60,hs=0,live=false;hero.set(hm);
+setInterval(()=>{if(!live||RM)return;hs+=20;if(hs>=60){hs=0;hm=hm>=75?60:hm+1}hero.set(hm,hs)},700);
+new IntersectionObserver(e=>{live=e[0].isIntersecting},{threshold:.2}).observe($('#heroTerm'));
+// scroll choreography
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv,#phone').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
